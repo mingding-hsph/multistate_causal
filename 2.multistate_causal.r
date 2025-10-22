@@ -150,7 +150,7 @@ data_for_use_S3_rg4$obesitycon[t+t_u+(i-1)*tm]=1 ##update the intervention
 
 
 
-##############Step 3. Estimate age-specific TR and estimate MALY, SSLY, and disease path 
+##############Step 3. Estimate age-specific TR and estimate MALY, SSLY
 
 ########start bootstrap
 
@@ -161,8 +161,7 @@ LE_rg1<- list()
 LE_total_rg1<- list() 
 MALY_rg1<- list() 
 MALY_total_rg1<- list() 
-path_total_rg1<- list() 
-path_year_rg1<- list() 
+
 
 
 TR_var_rg2 <- list()  
@@ -172,8 +171,7 @@ LE_rg2<- list()
 LE_total_rg2<- list() 
 MALY_rg2<- list() 
 MALY_total_rg2<- list() 
-path_total_rg2<- list() 
-path_year_rg2<- list() 
+
 
 
 TR_var_rg3 <- list()  
@@ -183,8 +181,7 @@ LE_rg3<- list()
 LE_total_rg3<- list() 
 MALY_rg3<- list() 
 MALY_total_rg3<- list() 
-path_total_rg3<- list() 
-path_year_rg3<- list() 
+
 
 TR_var_rg4 <- list()  
 SOP_var_rg4 <- list()  
@@ -193,8 +190,7 @@ LE_rg4<- list()
 LE_total_rg4<- list() 
 MALY_rg4<- list() 
 MALY_total_rg4<- list() 
-path_total_rg4<- list() 
-path_year_rg4<- list() 
+
 
 
 I=diag(nrow=9)
@@ -944,7 +940,7 @@ predict3_012_rg4=predict3_rg4[which(predict3_rg4$sub3=="htn-chd-chf"),]
 
 
 
-########Step 3b2. Regime 1-3. estimate TR, TP, SOP, MALY, disease path
+########Step 3b2. Regime 1-3. estimate TR, TP, SOP, MALY
 
 
   for (i in 1:nrow(data_for_use_base)) {   ##each individual in data_for_use data
@@ -1037,24 +1033,7 @@ predict3_012_rg4=predict3_rg4[which(predict3_rg4$sub3=="htn-chd-chf"),]
     }
     
 
-    ##path at the end of year 1
-
-    path_year_rg1[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=matrix(0, nrow=1, ncol=9)
     
-
-    for (k_s in 1:9){
-      path_year_rg1[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,k_s]=SOP_var_0_rg1[k_s]%*%TR_var_rg1[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s,9]
-    }
-    
-    
-    for (t in 2:tm) {
-      path_year_rg1[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=matrix(0, nrow=1, ncol=9)
-      
-      for (k_s in 1:9){
-        path_year_rg1[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,k_s]=SOP_var_rg1[[t-1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s]%*%TR_var_rg1[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s,9]
-      }
-      
-    }
     
     ##SSLY and MALY
     
@@ -1087,7 +1066,6 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
     
     MALY_total_rg1[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]= as.numeric(data_for_use_base$age_base[i])+ MALY_rg1[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
-    path_total_rg1[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]= path_year_rg1[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
     
     for (t in 2:tm) {
@@ -1110,7 +1088,6 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
       
       MALY_total_rg1[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=as.numeric(data_for_use_base$age_base[i])+MALY_rg1[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
       
-      path_total_rg1[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=path_total_rg1[[t-1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]+ path_year_rg1[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
       
     }     
     
@@ -1203,25 +1180,7 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
     }
     
 
-    ##path at the end of year 1
-
-    path_year_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=matrix(0, nrow=1, ncol=9)
-    
-
-    for (k_s in 1:9){
-      path_year_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,k_s]=SOP_var_0_rg2[k_s]%*%TR_var_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s,9]
-    }
-    
-    
-    for (t in 2:tm) {
-      path_year_rg2[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=matrix(0, nrow=1, ncol=9)
-      
-      for (k_s in 1:9){
-        path_year_rg2[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,k_s]=SOP_var_rg2[[t-1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s]%*%TR_var_rg2[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s,9]
-      }
-      
-    }
-    
+   
     ##SSLY and MALY
     
     SSLY_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=SOP_var_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
@@ -1253,7 +1212,6 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
     
     MALY_total_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]= as.numeric(data_for_use_base$age_base[i])+ MALY_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
-    path_total_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]= path_year_rg2[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
     
     for (t in 2:tm) {
@@ -1276,7 +1234,6 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
       
       MALY_total_rg2[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=as.numeric(data_for_use_base$age_base[i])+MALY_rg2[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
       
-      path_total_rg2[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=path_total_rg2[[t-1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]+ path_year_rg2[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
       
     }     
     
@@ -1363,22 +1320,6 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
     
 
 
-    path_year_rg3[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=matrix(0, nrow=1, ncol=9)
-    
-
-    for (k_s in 1:9){
-      path_year_rg3[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,k_s]=SOP_var_0_rg3[k_s]%*%TR_var_rg3[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s,9]
-    }
-    
-    
-    for (t in 2:tm) {
-      path_year_rg3[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=matrix(0, nrow=1, ncol=9)
-      
-      for (k_s in 1:9){
-        path_year_rg3[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,k_s]=SOP_var_rg3[[t-1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s]%*%TR_var_rg3[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s,9]
-      }
-      
-    }
     
     ##SSLY and MALY
     
@@ -1410,9 +1351,7 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
       SSLY_rg3[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,8]*DW8
     
     MALY_total_rg3[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]= as.numeric(data_for_use_base$age_base[i])+ MALY_rg3[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
-    
-    path_total_rg3[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]= path_year_rg3[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
-    
+        
     
     for (t in 2:tm) {
       
@@ -1433,9 +1372,7 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
         SSLY_rg3[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,8]*DW8
       
       MALY_total_rg3[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=as.numeric(data_for_use_base$age_base[i])+MALY_rg3[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
-      
-      path_total_rg3[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=path_total_rg3[[t-1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]+ path_year_rg3[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
-      
+            
     }     
     
 
@@ -1521,22 +1458,7 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
     }
     
 
-    path_year_rg4[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=matrix(0, nrow=1, ncol=9)
     
-
-    for (k_s in 1:9){
-      path_year_rg4[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,k_s]=SOP_var_0_rg4[k_s]%*%TR_var_rg4[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s,9]
-    }
-    
-    
-    for (t in 2:tm) {
-      path_year_rg4[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=matrix(0, nrow=1, ncol=9)
-      
-      for (k_s in 1:9){
-        path_year_rg4[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,k_s]=SOP_var_rg4[[t-1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s]%*%TR_var_rg4[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][k_s,9]
-      }
-      
-    }
     
     ##SSLY and MALY
     
@@ -1569,7 +1491,6 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
     
     MALY_total_rg4[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]= as.numeric(data_for_use_base$age_base[i])+ MALY_rg4[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
-    path_total_rg4[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]= path_year_rg4[[1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
     
     for (t in 2:tm) {
@@ -1592,7 +1513,6 @@ DW8=(1-0.074)*(1-0.072)*(1-0.049)
       
       MALY_total_rg4[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=as.numeric(data_for_use_base$age_base[i])+MALY_rg4[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
       
-      path_total_rg4[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]=path_total_rg4[[t-1+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]+ path_year_rg4[[t+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
       
     }     
     
@@ -1628,15 +1548,6 @@ MALY_1_total_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 LE_1_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 LE_1_total_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 
-path_1_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_2_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_3_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_4_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_5_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_6_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_7_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_8_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_9_rg1=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 
 
 
@@ -1662,15 +1573,6 @@ for (simu in 1:var_loop) {
     LE_1_rg1[simu,i]=LE_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     LE_1_total_rg1[simu,i]=LE_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
-    path_1_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,1]
-    path_2_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,2]
-    path_3_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,3]
-    path_4_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,4]
-    path_5_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,5]
-    path_6_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,6]
-    path_7_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,7]
-    path_8_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,8]
-    path_9_rg1[simu,i]=path_total_rg1[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,9]
     
   }
   
@@ -1695,15 +1597,6 @@ MALY_1_total_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 LE_1_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 LE_1_total_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 
-path_1_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_2_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_3_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_4_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_5_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_6_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_7_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_8_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_9_rg2=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 
 
 
@@ -1727,15 +1620,6 @@ for (simu in 1:var_loop) {
     LE_1_rg2[simu,i]=LE_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     LE_1_total_rg2[simu,i]=LE_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
-    path_1_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,1]
-    path_2_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,2]
-    path_3_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,3]
-    path_4_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,4]
-    path_5_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,5]
-    path_6_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,6]
-    path_7_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,7]
-    path_8_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,8]
-    path_9_rg2[simu,i]=path_total_rg2[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,9]
     
   }
   
@@ -1760,16 +1644,6 @@ MALY_1_total_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 LE_1_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 LE_1_total_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 
-path_1_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_2_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_3_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_4_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_5_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_6_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_7_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_8_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_9_rg3=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-
 
 
 for (simu in 1:var_loop) {
@@ -1791,16 +1665,7 @@ for (simu in 1:var_loop) {
     
     LE_1_rg3[simu,i]=LE_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     LE_1_total_rg3[simu,i]=LE_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
-    
-    path_1_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,1]
-    path_2_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,2]
-    path_3_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,3]
-    path_4_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,4]
-    path_5_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,5]
-    path_6_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,6]
-    path_7_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,7]
-    path_8_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,8]
-    path_9_rg3[simu,i]=path_total_rg3[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,9]
+
     
   }
   
@@ -1825,15 +1690,6 @@ MALY_1_total_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 LE_1_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 LE_1_total_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 
-path_1_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_2_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_3_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_4_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_5_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_6_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_7_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_8_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
-path_9_rg4=matrix(NA, nrow=var_loop,ncol=nrow(data_for_use_base))
 
 
 
@@ -1857,15 +1713,7 @@ for (simu in 1:var_loop) {
     LE_1_rg4[simu,i]=LE_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     LE_1_total_rg4[simu,i]=LE_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]]
     
-    path_1_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,1]
-    path_2_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,2]
-    path_3_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,3]
-    path_4_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,4]
-    path_5_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,5]
-    path_6_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,6]
-    path_7_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,7]
-    path_8_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,8]
-    path_9_rg4[simu,i]=path_total_rg4[[tm+(i-1)*tm+(simu-1)*tm*nrow(data_for_use_base)]][1,9]
+
     
   }
   
@@ -1889,15 +1737,7 @@ write.table(SSLY_7_rg1,"./result/SSLY_7_rg1.txt",row.names=T, col.names=T)
 write.table(SSLY_8_rg1,"./result/SSLY_8_rg1.txt",row.names=T, col.names=T)
 write.table(SSLY_9_rg1,"./result/SSLY_9_rg1.txt",row.names=T, col.names=T)
 
-write.table(path_1_rg1,"./result/path_1_rg1.txt",row.names=T, col.names=T)
-write.table(path_2_rg1,"./result/path_2_rg1.txt",row.names=T, col.names=T)
-write.table(path_3_rg1,"./result/path_3_rg1.txt",row.names=T, col.names=T)
-write.table(path_4_rg1,"./result/path_4_rg1.txt",row.names=T, col.names=T)
-write.table(path_5_rg1,"./result/path_5_rg1.txt",row.names=T, col.names=T)
-write.table(path_6_rg1,"./result/path_6_rg1.txt",row.names=T, col.names=T)
-write.table(path_7_rg1,"./result/path_7_rg1.txt",row.names=T, col.names=T)
-write.table(path_8_rg1,"./result/path_8_rg1.txt",row.names=T, col.names=T)
-write.table(path_9_rg1,"./result/path_9_rg1.txt",row.names=T, col.names=T)
+
 
 ##regime 2
 
@@ -1913,15 +1753,7 @@ write.table(SSLY_7_rg2,"./result/SSLY_7_rg2.txt",row.names=T, col.names=T)
 write.table(SSLY_8_rg2,"./result/SSLY_8_rg2.txt",row.names=T, col.names=T)
 write.table(SSLY_9_rg2,"./result/SSLY_9_rg2.txt",row.names=T, col.names=T)
 
-write.table(path_1_rg2,"./result/path_1_rg2.txt",row.names=T, col.names=T)
-write.table(path_2_rg2,"./result/path_2_rg2.txt",row.names=T, col.names=T)
-write.table(path_3_rg2,"./result/path_3_rg2.txt",row.names=T, col.names=T)
-write.table(path_4_rg2,"./result/path_4_rg2.txt",row.names=T, col.names=T)
-write.table(path_5_rg2,"./result/path_5_rg2.txt",row.names=T, col.names=T)
-write.table(path_6_rg2,"./result/path_6_rg2.txt",row.names=T, col.names=T)
-write.table(path_7_rg2,"./result/path_7_rg2.txt",row.names=T, col.names=T)
-write.table(path_8_rg2,"./result/path_8_rg2.txt",row.names=T, col.names=T)
-write.table(path_9_rg2,"./result/path_9_rg2.txt",row.names=T, col.names=T)
+
 
 ##regime 3
 
@@ -1937,15 +1769,7 @@ write.table(SSLY_7_rg3,"./result/SSLY_7_rg3.txt",row.names=T, col.names=T)
 write.table(SSLY_8_rg3,"./result/SSLY_8_rg3.txt",row.names=T, col.names=T)
 write.table(SSLY_9_rg3,"./result/SSLY_9_rg3.txt",row.names=T, col.names=T)
 
-write.table(path_1_rg3,"./result/path_1_rg3.txt",row.names=T, col.names=T)
-write.table(path_2_rg3,"./result/path_2_rg3.txt",row.names=T, col.names=T)
-write.table(path_3_rg3,"./result/path_3_rg3.txt",row.names=T, col.names=T)
-write.table(path_4_rg3,"./result/path_4_rg3.txt",row.names=T, col.names=T)
-write.table(path_5_rg3,"./result/path_5_rg3.txt",row.names=T, col.names=T)
-write.table(path_6_rg3,"./result/path_6_rg3.txt",row.names=T, col.names=T)
-write.table(path_7_rg3,"./result/path_7_rg3.txt",row.names=T, col.names=T)
-write.table(path_8_rg3,"./result/path_8_rg3.txt",row.names=T, col.names=T)
-write.table(path_9_rg3,"./result/path_9_rg3.txt",row.names=T, col.names=T)
+
 
 ##regime 4
 
@@ -1961,13 +1785,4 @@ write.table(SSLY_7_rg4,"./result/SSLY_7_rg4.txt",row.names=T, col.names=T)
 write.table(SSLY_8_rg4,"./result/SSLY_8_rg4.txt",row.names=T, col.names=T)
 write.table(SSLY_9_rg4,"./result/SSLY_9_rg4.txt",row.names=T, col.names=T)
 
-write.table(path_1_rg4,"./result/path_1_rg4.txt",row.names=T, col.names=T)
-write.table(path_2_rg4,"./result/path_2_rg4.txt",row.names=T, col.names=T)
-write.table(path_3_rg4,"./result/path_3_rg4.txt",row.names=T, col.names=T)
-write.table(path_4_rg4,"./result/path_4_rg4.txt",row.names=T, col.names=T)
-write.table(path_5_rg4,"./result/path_5_rg4.txt",row.names=T, col.names=T)
-write.table(path_6_rg4,"./result/path_6_rg4.txt",row.names=T, col.names=T)
-write.table(path_7_rg4,"./result/path_7_rg4.txt",row.names=T, col.names=T)
-write.table(path_8_rg4,"./result/path_8_rg4.txt",row.names=T, col.names=T)
-write.table(path_9_rg4,"./result/path_9_rg4.txt",row.names=T, col.names=T)
 
